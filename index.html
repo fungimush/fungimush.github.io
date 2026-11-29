@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fungie Mushaninga | Java Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0b0f0e;
+      --surface: #121a18;
+      --border: #1e2e2a;
+      --green: #00e676;
+      --green-dim: #00e67622;
+      --green-mid: #00e67644;
+      --text: #e8f0ee;
+      --muted: #8aa89f;
+      --white: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      line-height: 1.7;
+      overflow-x: clip;
+    }
+
+    a:focus-visible, .btn:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.2rem 3rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      background: rgba(11,15,14,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1rem;
+      color: var(--green);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 3rem 5rem;
+      position: relative;
+      overflow: hidden;
+      border-top: none;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridDrift 30s linear infinite;
+      opacity: 0.4;
+    }
+    @keyframes gridDrift {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(60px); }
+    }
+    #hero::after {
+      content: '';
+      position: absolute; top: 15%; left: 55%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #00e67614 0%, transparent 70%);
+      border-radius: 50%;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 900px; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--green); margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+    }
+    .hero-tag::before { content: ''; width: 28px; height: 1px; background: var(--green); }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.6rem, 8vw, 6.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+    }
+    .hero-name .accent { color: var(--green); }
+
+    .hero-role {
+      font-family: 'Syne', sans-serif;
+      font-weight: 400; font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: var(--muted); margin-top: 1.2rem;
+      opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+    }
+
+    .hero-bio {
+      max-width: 600px; color: var(--muted);
+      font-size: 0.85rem; line-height: 1.9;
+      margin-top: 1.5rem;
+      opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
+    }
+
+    .hero-cta {
+      display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.7s 0.8s forwards;
+    }
+    .btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.8rem 1.8rem;
+      min-height: 44px; display: inline-flex; align-items: center;
+      border: 1px solid var(--green);
+      color: var(--green);
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer; background: transparent;
+    }
+    .btn:hover { background: var(--green); color: var(--bg); }
+    .btn-ghost { border-color: var(--border); color: var(--muted); }
+    .btn-ghost:hover { background: var(--border); color: var(--text); }
+
+    .hero-badges {
+      display: flex; gap: 0.75rem; margin-top: 3rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.7s 0.95s forwards;
+    }
+    .badge {
+      font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.35rem 0.8rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 2px;
+    }
+    .badge.highlight { border-color: var(--green); color: var(--green); background: var(--green-dim); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SECTIONS */
+    section { padding: 6rem 3rem; border-top: 1px solid var(--border); }
+    .section-label {
+      font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--green); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); max-width: 80px; }
+
+    .section-title {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--white); margin-bottom: 3rem;
+      line-height: 1.1;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .skill-card::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--green);
+      transition: height 0.3s;
+    }
+    .skill-card:hover { border-color: var(--green-mid); transform: translateY(-3px); }
+    .skill-card:hover::before { height: 100%; }
+    .skill-card-title {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 0.85rem; color: var(--green);
+      margin-bottom: 1rem; letter-spacing: 0.05em;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      font-size: 0.68rem; padding: 0.3rem 0.65rem;
+      background: var(--bg); border: 1px solid var(--border);
+      color: var(--muted); letter-spacing: 0.05em;
+    }
+
+    /* EXPERIENCE */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+    .timeline-item {
+      position: relative; margin-bottom: 3.5rem;
+      opacity: 0; transform: translateX(-15px);
+      transition: opacity 0.5s, transform 0.5s;
+    }
+    .timeline-item.visible { opacity: 1; transform: translateX(0); }
+    .timeline-item::before {
+      content: ''; position: absolute;
+      left: -2.4rem; top: 0.5rem;
+      width: 8px; height: 8px;
+      border: 1px solid var(--green);
+      background: var(--bg);
+    }
+    .timeline-meta {
+      font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--green); margin-bottom: 0.4rem;
+    }
+    .timeline-role {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 1.1rem; color: var(--white); margin-bottom: 0.2rem;
+    }
+    .timeline-org { font-size: 0.75rem; color: var(--muted); margin-bottom: 1rem; }
+    .timeline-bullets { list-style: none; }
+    .timeline-bullets li {
+      position: relative; padding-left: 1.2rem;
+      font-size: 0.8rem; color: var(--muted); line-height: 1.8;
+      margin-bottom: 0.3rem;
+    }
+    .timeline-bullets li::before { content: '▹'; position: absolute; left: 0; color: var(--green); }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .project-card:hover { border-color: var(--green-mid); transform: translateY(-4px); }
+    .project-num {
+      font-size: 3rem; font-weight: 800;
+      color: var(--border); position: absolute;
+      top: 1rem; right: 1.5rem;
+      font-family: 'Syne', sans-serif;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .project-card:hover .project-num { color: var(--green-dim); }
+    .project-status {
+      font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--green); margin-bottom: 0.5rem;
+    }
+    .project-status.wip { color: #f0a500; }
+    .project-title {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 1rem; color: var(--white);
+      margin-bottom: 0.75rem; max-width: 80%;
+    }
+    .project-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.25rem; flex: 1; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .project-tag {
+      font-size: 0.62rem; padding: 0.2rem 0.55rem;
+      border: 1px solid var(--green-mid); color: var(--green);
+      letter-spacing: 0.06em;
+    }
+    .project-link {
+      margin-top: 1.25rem; font-size: 0.7rem; letter-spacing: 0.08em;
+      color: var(--green); text-decoration: none; overflow-wrap: anywhere;
+    }
+    .project-link:hover { text-decoration: underline; }
+
+    /* CERTS */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+      gap: 1rem;
+    }
+    .cert-card {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 1.5rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+      transition: border-color 0.2s;
+    }
+    .cert-card:hover { border-color: var(--green-mid); }
+    .cert-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--white); }
+    .cert-date { font-size: 0.65rem; color: var(--green); letter-spacing: 0.1em; }
+    .cert-status {
+      font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.2rem 0.6rem; border: 1px solid;
+      display: inline-block; width: fit-content;
+    }
+    .cert-status.active { border-color: var(--green); color: var(--green); }
+    .cert-status.progress { border-color: #f0a500; color: #f0a500; }
+
+    /* EDUCATION */
+    .edu-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+    .edu-card {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 1.75rem 2rem;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 1.5rem; flex-wrap: wrap;
+      transition: border-color 0.2s;
+    }
+    .edu-card:hover { border-color: var(--green-mid); }
+    .edu-degree { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--white); margin-bottom: 0.3rem; }
+    .edu-school { font-size: 0.75rem; color: var(--muted); }
+    .edu-year { font-size: 0.65rem; color: var(--green); letter-spacing: 0.1em; white-space: nowrap; }
+
+    /* CONTACT */
+    #contact { padding: 6rem 3rem; text-align: center; }
+    .contact-grid {
+      display: flex; justify-content: center; gap: 1rem 2rem;
+      margin-top: 2.5rem; flex-wrap: wrap;
+    }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.6rem;
+      min-height: 44px;
+      font-size: 0.72rem; letter-spacing: 0.06em;
+      color: var(--muted); text-decoration: none;
+      padding: 0.9rem 1.5rem;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, color 0.2s;
+      overflow-wrap: anywhere;
+    }
+    .contact-link:hover { border-color: var(--green); color: var(--green); }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 3rem;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+      font-size: 0.65rem; color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+    footer span { color: var(--green); }
+
+    /* SCROLL REVEAL */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      #hero::before, #hero::after { animation: none; }
+      .hero-tag, .hero-name, .hero-role, .hero-bio, .hero-cta, .hero-badges { animation: none; opacity: 1; }
+      .reveal, .timeline-item { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 0.4rem 1rem; }
+      #hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+      #hero::after { left: 20%; width: 300px; height: 300px; }
+      footer { padding: 1.5rem; }
+      .project-card { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">FM_</a>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Adelaide, Australia · Available now</div>
+    <h1 class="hero-name">Fungi<span class="accent">rayiini</span><br>Mushaninga</h1>
+    <p class="hero-role">Java Developer · Fintech, Capital Markets &amp; Telecoms</p>
+    <p class="hero-bio">
+      Java backend developer with 5+ years of software development experience building systems in Core Java and Spring Boot
+      for fintech, capital markets and telecommunications platforms. I started in telecoms at Econet Wireless, building USSD
+      services and mobile network billing integrations, then moved into fintech, building stock exchange trading platforms,
+      broker management systems and mobile money integrations for clients in seven African countries.
+      Based in Adelaide with full Australian work rights, open to remote, hybrid or on-site roles.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn">View Projects</a>
+      <a href="https://github.com/fungimush" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+    <div class="hero-badges">
+      <span class="badge highlight">✓ Full Australian work rights</span>
+      <span class="badge">OCP Java SE 17</span>
+      <span class="badge">AWS Cloud Practitioner</span>
+      <span class="badge">5+ Years Software Development</span>
+      <span class="badge">PRINCE2 Practitioner</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I work with</div>
+  <h2 class="section-title reveal">Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-title">// Core Backend</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Core Java (8 to 17)</span>
+        <span class="skill-tag">OOP &amp; Design Patterns</span>
+        <span class="skill-tag">Spring Boot</span>
+        <span class="skill-tag">REST APIs</span>
+        <span class="skill-tag">Microservices</span>
+        <span class="skill-tag">USSD Services</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-title">// Data Layer</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Relational Databases</span>
+        <span class="skill-tag">Spring Data JPA (basic)</span>
+        <span class="skill-tag">Hibernate (basic)</span>
+        <span class="skill-tag">Supabase</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-title">// Testing &amp; Quality</div>
+      <div class="skill-tags">
+        <span class="skill-tag">JUnit</span>
+        <span class="skill-tag">Mockito</span>
+        <span class="skill-tag">Debugging &amp; Defect Fixing</span>
+        <span class="skill-tag">Code Review</span>
+        <span class="skill-tag">API Documentation</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-title">// DevOps &amp; Tooling</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Maven</span>
+        <span class="skill-tag">Git / GitHub / GitLab</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Kubernetes</span>
+        <span class="skill-tag">AWS</span>
+        <span class="skill-tag">Netlify</span>
+        <span class="skill-tag">IntelliJ IDEA</span>
+        <span class="skill-tag">Jira</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-title">// Domain Knowledge</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Capital Markets &amp; Trading</span>
+        <span class="skill-tag">Fintech Systems</span>
+        <span class="skill-tag">Mobile Money</span>
+        <span class="skill-tag">USSD &amp; SMS Integration</span>
+        <span class="skill-tag">MNO Billing</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-title">// Front End &amp; Practices</div>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML, CSS, JavaScript (basic)</span>
+        <span class="skill-tag">AI-Assisted Development</span>
+        <span class="skill-tag">Agile / Scrum</span>
+        <span class="skill-tag">Pair Programming</span>
+        <span class="skill-tag">Mentoring</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career history</div>
+  <h2 class="section-title reveal">Experience</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-meta">Nov 2024 to Aug 2026 · Hybrid</div>
+      <div class="timeline-role">IT Consultant, Software Development Projects</div>
+      <div class="timeline-org">Escrow Zimbabwe (Pvt) Ltd</div>
+      <ul class="timeline-bullets">
+        <li>Worked with a team of 10 developers building fintech backends: Broker Management System (CRDB Bank, Tanzania), Botswana Stock Exchange C-Trade system and Motswedi Broker Office System (Botswana).</li>
+        <li>Developed RESTful APIs in Java and Spring Boot integrating C-Trade with third-party financial platforms and EcoCash mobile money.</li>
+        <li>Built backend APIs and a USSD application for C-Trade covering investor registration and order placement.</li>
+        <li>Wrote automated tests with JUnit and Mockito, fixed defects and tuned API performance ahead of releases.</li>
+        <li>Mentored junior developers through code reviews and pair programming.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">May 2019 to Aug 2024</div>
+      <div class="timeline-role">Systems Development Specialist</div>
+      <div class="timeline-org">Econet Wireless Zimbabwe</div>
+      <ul class="timeline-bullets">
+        <li>Built Java backend services for USSD platforms, including the Golden Knot USSD platform, City Councils USSD payments, Self Service Garage and EcoCash Rewards.</li>
+        <li>Built REST APIs and database integrations for Proximity Marketing and Electronic Recharge.</li>
+        <li>Developed mobile network operator billing integrations.</li>
+        <li>Resolved production defects, tested changes before release and supported deployments with minimal service disruption.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">Aug 2017 to Apr 2019</div>
+      <div class="timeline-role">IT Business Analyst</div>
+      <div class="timeline-org">Econet Wireless Zimbabwe</div>
+      <ul class="timeline-bullets">
+        <li>Designed billing and payment integration solutions for MNOs across Uganda, Nigeria, Tanzania and Ghana.</li>
+        <li>Gathered requirements and wrote technical specifications for Java-based middleware.</li>
+        <li>Bridged business and development teams and managed solution testing.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">Jul 2010 to Jul 2017</div>
+      <div class="timeline-role">Engineer, 2nd Level Technical Support</div>
+      <div class="timeline-org">Econet Wireless Zimbabwe</div>
+      <ul class="timeline-bullets">
+        <li>Resolved escalated technical issues and monitored Radio Access Network (RAN) performance for live services.</li>
+        <li>Minimised disruption to live services during vendor upgrades through careful testing and rollback planning.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Selected work</div>
+  <h2 class="section-title reveal">Key Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-num">01</div>
+      <div class="project-status wip">In progress · Personal project</div>
+      <div class="project-title">Mini Exchange</div>
+      <div class="project-desc">A stock exchange order matching engine in Java 17 and Spring Boot. Built so far: an order domain model (order types, sides, statuses) and an order book, covered by JUnit unit tests. Next: REST API for order placement and database persistence.</div>
+      <div class="project-tags">
+        <span class="project-tag">Java 17</span>
+        <span class="project-tag">Spring Boot</span>
+        <span class="project-tag">JUnit</span>
+        <span class="project-tag">Order Book</span>
+      </div>
+      <a class="project-link" href="https://github.com/fungimush/mini-exchange" target="_blank" rel="noopener">github.com/fungimush/mini-exchange ↗</a>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">02</div>
+      <div class="project-status">Escrow · Botswana</div>
+      <div class="project-title">C-Trade Trading System</div>
+      <div class="project-desc">Trading platform for the Botswana Stock Exchange. Built REST APIs and a USSD application for investor registration and order placement, connecting investors and brokers to the exchange.</div>
+      <div class="project-tags">
+        <span class="project-tag">Spring Boot</span>
+        <span class="project-tag">REST API</span>
+        <span class="project-tag">USSD</span>
+        <span class="project-tag">Capital Markets</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">03</div>
+      <div class="project-status">Escrow · Zimbabwe</div>
+      <div class="project-title">EcoCash / C-Trade Integration</div>
+      <div class="project-desc">Mobile money payment integration between EcoCash and C-Trade, so investors can fund trades from their mobile wallets. Delivered with a JUnit and Mockito test suite and documented API endpoints.</div>
+      <div class="project-tags">
+        <span class="project-tag">JUnit</span>
+        <span class="project-tag">Mockito</span>
+        <span class="project-tag">Mobile Money</span>
+        <span class="project-tag">API Docs</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">04</div>
+      <div class="project-status">Escrow · Tanzania</div>
+      <div class="project-title">Broker Management System</div>
+      <div class="project-desc">Backend system for CRDB Bank's stockbroking operations in Tanzania, supporting broker workflows and client portfolios through secure REST APIs.</div>
+      <div class="project-tags">
+        <span class="project-tag">Spring Boot</span>
+        <span class="project-tag">REST API</span>
+        <span class="project-tag">Banking</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">05</div>
+      <div class="project-status">Econet Wireless · Zimbabwe</div>
+      <div class="project-title">Golden Knot USSD Platform</div>
+      <div class="project-desc">USSD self-service platform for Golden Knot's legal aid and funeral insurance products, integrated with EcoCash and other mobile money wallets and SMS notifications. Customers register with OTP verification, pay premiums (including part payments), check balances, request upgrades, submit claims and deregister. Phase 2 brought around 70,000 existing customers onto the platform.</div>
+      <div class="project-tags">
+        <span class="project-tag">Java</span>
+        <span class="project-tag">USSD</span>
+        <span class="project-tag">SMS</span>
+        <span class="project-tag">Mobile Money</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">06</div>
+      <div class="project-status">Live · AI-assisted build</div>
+      <div class="project-title">Phildah School of English PTE Management Portal</div>
+      <div class="project-desc">Student management web app for a PTE coaching school, covering student registration, curriculum tracking, lesson scheduling, attendance and payments, with automated emails. Built with AI-assisted development.</div>
+      <div class="project-tags">
+        <span class="project-tag">JavaScript</span>
+        <span class="project-tag">Supabase</span>
+        <span class="project-tag">Netlify</span>
+        <span class="project-tag">EmailJS</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">07</div>
+      <div class="project-status">Econet Wireless · Zimbabwe</div>
+      <div class="project-title">City Councils USSD Payments</div>
+      <div class="project-desc">Java-based payment service letting residents pay city council bills via USSD, integrated with municipal billing back ends.</div>
+      <div class="project-tags">
+        <span class="project-tag">Java</span>
+        <span class="project-tag">USSD</span>
+        <span class="project-tag">Payments</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">08</div>
+      <div class="project-status">Java · Payments</div>
+      <div class="project-title">Park Assist</div>
+      <div class="project-desc">Parking payment platform integrating EcoCash mobile money and a USSD gateway, built in Java.</div>
+      <div class="project-tags">
+        <span class="project-tag">Java</span>
+        <span class="project-tag">EcoCash</span>
+        <span class="project-tag">USSD</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">09</div>
+      <div class="project-status">Econet Wireless · Multi-market</div>
+      <div class="project-title">MNO Billing Integrations</div>
+      <div class="project-desc">Java backend work on billing and payment integrations for mobile network operators in several African markets, with error handling and audit logging for high transaction volumes.</div>
+      <div class="project-tags">
+        <span class="project-tag">Java</span>
+        <span class="project-tag">MNO Billing</span>
+        <span class="project-tag">Multi-market</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certifications">
+  <div class="section-label">Credentials</div>
+  <h2 class="section-title reveal">Certifications &amp; Education</h2>
+  <div class="certs-grid reveal">
+    <div class="cert-card">
+      <div class="cert-name">Oracle Certified Professional: Java SE 17 Developer</div>
+      <div class="cert-date">Jun 2024</div>
+      <span class="cert-status active">Active</span>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">AWS Certified Cloud Practitioner</div>
+      <div class="cert-date">Feb 2025</div>
+      <span class="cert-status active">Active</span>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">PRINCE2® Practitioner</div>
+      <div class="cert-date">Oct 2025</div>
+      <span class="cert-status active">Active</span>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">Certified Kubernetes Application Developer (CKAD)</div>
+      <div class="cert-date">In progress</div>
+      <span class="cert-status progress">In Progress</span>
+    </div>
+  </div>
+
+  <div class="edu-grid" style="margin-top: 2.5rem;">
+    <div class="edu-card reveal">
+      <div>
+        <div class="edu-degree">Master of Business Administration (MBA)</div>
+        <div class="edu-school">Nexford University, United States</div>
+      </div>
+      <div class="edu-year">Completed Apr 2026</div>
+    </div>
+    <div class="edu-card reveal">
+      <div>
+        <div class="edu-degree">MSc Information Systems Management</div>
+        <div class="edu-school">Midlands State University, Zimbabwe</div>
+      </div>
+      <div class="edu-year">2016 to 2017</div>
+    </div>
+    <div class="edu-card reveal">
+      <div>
+        <div class="edu-degree">BEng (Hons) Electronic Engineering</div>
+        <div class="edu-school">National University of Science and Technology, Zimbabwe</div>
+      </div>
+      <div class="edu-year">2004 to 2009</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="justify-content:center;">Let's connect</div>
+  <h2 class="section-title reveal" style="text-align:center;">Open to<br><span style="color:var(--green)">Java Developer roles</span></h2>
+  <p style="color:var(--muted);font-size:0.85rem;max-width:520px;margin:0 auto;text-align:center;" class="reveal">
+    Based in Adelaide with full Australian work rights. Available immediately for remote, hybrid or on-site roles.
+  </p>
+  <div class="contact-grid reveal">
+    <a href="mailto:fungimush1999@gmail.com" class="contact-link">✉ fungimush1999@gmail.com</a>
+    <a href="tel:+61448237274" class="contact-link">☎ +61 448 237 274</a>
+    <a href="https://github.com/fungimush" target="_blank" rel="noopener" class="contact-link">↗ github.com/fungimush</a>
+    <a href="https://linkedin.com/in/fungirayiinimushaninga" target="_blank" rel="noopener" class="contact-link">↗ LinkedIn Profile</a>
+  </div>
+</section>
+
+<footer>
+  <div><span>FM_</span> · Fungirayiini (Fungie) Mushaninga · Java Developer</div>
+  <div>Adelaide, Australia · 2026</div>
+</footer>
+
+<script>
+{
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .timeline-item').forEach(el => revealObserver.observe(el));
+
+  document.querySelectorAll('.skills-grid .skill-card, .projects-grid .project-card').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 3) * 0.07}s`;
+  });
+}
+</script>
+</body>
+</html>
